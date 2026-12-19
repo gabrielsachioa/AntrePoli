@@ -56,7 +56,7 @@ Proyek ini akan diuji dengan beberapa simulasi serangan dan beban sederhana:
 
 ### 1. Clone Repositori
  ```bash
- git clone [https://github/gabrielsachioa/AntrePoli.git](https://github/gabrielsachioa/AntrePoli.git)
+ git clone https://github/gabrielsachioa/AntrePoli.git
  cd AntrePoli
  ```
 
@@ -67,7 +67,7 @@ Proyek ini akan diuji dengan beberapa simulasi serangan dan beban sederhana:
 
 ### 3. Jalankan dengan Docker Compose
  ```bash
- docker compose up --build
+ docker compose up -d
  ```
 
 
