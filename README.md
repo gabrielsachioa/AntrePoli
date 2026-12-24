@@ -66,6 +66,12 @@ Proyek ini akan diuji dengan beberapa simulasi serangan dan beban sederhana:
  ``` 
 
 ### 3. Jalankan dengan Docker Compose
+ Pertama kali menjalankan, pakai perintah ini:
+ ```bash
+ docker compose up --build
+ ```
+
+ Seterusnya pakai perintah berikut:
  ```bash
  docker compose up -d
  ```
