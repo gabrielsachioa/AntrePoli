@@ -1,9 +1,21 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 
 function App() {
+ 
+  const [status, setStatus] = useState<string>('Not tested yet');
+
+  const apiUrl = import.meta.env.VITE_API_URL;
+  
+  async function testConnection() {
+    setStatus('Test aja...');
+    try {
+      const response = await fetch(apiUrl);
+      setStatus(`Backend berhasil merespon dengan status: ${response.status}`);
+    } catch (error) {
+      setStatus('Backend gagal merespon!');
+    }
+  }
+
   return (
     <main className="min-h-screen bg-slate-50 p-8 text-slate-900">
       <div className="mx-auto max-w-2xl">
@@ -11,6 +23,13 @@ function App() {
         <p className="mt-2 text-sm text-slate-600">
           React, Vite, TypeScript, dan Tailwind CSS siap dipakai.
         </p>
+      </div>
+
+      <div className="mx-auto max-w-2xl mt-5">
+        <h2 className="font-bold text-lg">Tes API & CORS Origin</h2>
+	<p><strong>URL:</strong> {apiUrl || 'UNDEFINED (Check .env files)'}</p>
+	<button onClick={testConnection} className="bg-red-400">Tes hasilnya</button>
+	<p><strong>Hasil:</strong> {status}</p>
       </div>
     </main>
   )
